@@ -1,0 +1,17 @@
+defaults:
+  - base/runtime
+  - base/logging
+  - compression/dynamic_int8
+
+experiment:
+  name: best_student_kd_plus_quantized
+  stage: stage10_compression
+  family: mobilevit_kd_dynamic_int8
+  variant: cpu_dynamic_int8
+  train_mode: student_compress
+
+runtime:
+  device: cpu
+
+compression:
+  source_run: results/stage09_cross_architecture/mobilevit_logit_plus_rsd/t4_embed_cosine_p128/seed_01

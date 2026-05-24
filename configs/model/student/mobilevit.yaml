@@ -1,0 +1,13 @@
+student:
+  name: mobilevit
+  kind: mobilevit
+  num_classes: 100
+  input_size: 32
+  stem_channels: 16
+  mid_channels: 48
+  late_channels: 64
+  head_channels: 128
+  transformer_dims: [64, 96]
+  transformer_depths: [2, 2]
+  transformer_heads: [4, 4]
+  ffn_ratio: 2.0

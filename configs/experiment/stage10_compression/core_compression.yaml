@@ -1,0 +1,17 @@
+defaults:
+  - base/runtime
+  - base/logging
+  - data/cifar100_mobilevit
+
+experiment:
+  name: core_compression
+  stage: stage10_compression
+  family: compression_core
+  variant: summary
+  train_mode: stage_summary
+
+analysis:
+  baseline_run: results/stage09_cross_architecture/mobilevit_logit_plus_rsd/t4_embed_cosine_p128/seed_01
+  compression_runs:
+    - results/stage10_compression/mobilevit_ce_dynamic_int8/cpu_dynamic_int8/seed_01
+    - results/stage10_compression/mobilevit_kd_dynamic_int8/cpu_dynamic_int8/seed_01

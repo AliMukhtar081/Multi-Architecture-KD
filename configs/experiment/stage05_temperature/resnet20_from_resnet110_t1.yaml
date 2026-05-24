@@ -1,0 +1,22 @@
+defaults:
+  - base/runtime
+  - base/trainer
+  - base/optimizer
+  - base/scheduler
+  - base/logging
+  - base/metrics
+  - base/benchmark
+  - data/cifar100
+  - model/teacher/resnet110
+  - model/student/resnet20
+  - distill/hinton
+
+experiment:
+  name: resnet20_from_resnet110_t1
+  stage: stage05_temperature
+  family: temp_resnet20_from_resnet110
+  variant: t1_a0p7
+  train_mode: student_kd
+
+distill:
+  temperature: 1

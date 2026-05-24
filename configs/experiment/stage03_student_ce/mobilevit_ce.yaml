@@ -1,0 +1,19 @@
+defaults:
+  - base/runtime
+  - base/trainer
+  - base/optimizer
+  - base/scheduler
+  - base/logging
+  - base/metrics
+  - base/benchmark
+  - data/cifar100_mobilevit
+  - model/teacher/resnet110
+  - model/student/mobilevit
+  - distill/none
+
+experiment:
+  name: mobilevit_ce
+  stage: stage03_student_ce
+  family: student_mobilevit
+  variant: ce
+  train_mode: student_ce

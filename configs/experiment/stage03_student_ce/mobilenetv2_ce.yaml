@@ -1,0 +1,19 @@
+defaults:
+  - base/runtime
+  - base/trainer
+  - base/optimizer
+  - base/scheduler
+  - base/logging
+  - base/metrics
+  - base/benchmark
+  - data/cifar100
+  - model/teacher/resnet110
+  - model/student/mobilenetv2
+  - distill/none
+
+experiment:
+  name: mobilenetv2_ce
+  stage: stage03_student_ce
+  family: student_mobilenetv2
+  variant: ce
+  train_mode: student_ce

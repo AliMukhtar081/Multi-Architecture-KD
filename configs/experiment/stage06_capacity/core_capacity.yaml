@@ -1,0 +1,20 @@
+defaults:
+  - base/runtime
+  - base/logging
+  - data/cifar100
+
+experiment:
+  name: core_capacity
+  stage: stage06_capacity
+  family: capacity_core
+  variant: summary
+  train_mode: stage_summary
+
+analysis:
+  teacher_run: results/stage02_teacher/teacher_resnet110/ce/seed_01/20260505-114206
+  ce_runs:
+    - results/stage03_student_ce/student_resnet20/ce/seed_01/20260505-190606
+    - results/stage03_student_ce/student_mobilenetv2/ce/seed_01/20260505-131400
+  kd_runs:
+    - results/stage04_kd/distill_resnet20_from_resnet110/t4_a0p7/seed_01/20260505-142714
+    - results/stage04_kd/distill_mobilenetv2_from_resnet110/t4_a0p7/seed_01/20260505-154115

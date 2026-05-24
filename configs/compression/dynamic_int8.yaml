@@ -1,0 +1,8 @@
+compression:
+  name: dynamic_int8
+  method: dynamic_quantization
+  backend: fbgemm
+  dtype: qint8
+  modules:
+    - Linear
+  source_run: ""

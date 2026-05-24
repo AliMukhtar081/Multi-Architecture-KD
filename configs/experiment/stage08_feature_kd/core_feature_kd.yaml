@@ -1,0 +1,21 @@
+defaults:
+  - base/runtime
+  - base/logging
+  - data/cifar100
+
+experiment:
+  name: core_feature_kd
+  stage: stage08_feature_kd
+  family: feature_kd_core
+  variant: summary
+  train_mode: stage_summary
+
+analysis:
+  teacher_run: results/stage02_teacher/teacher_resnet110/ce/seed_01/20260505-114206
+  ce_runs:
+    - results/stage03_student_ce/student_mobilenetv2/ce/seed_01/20260505-131400
+  signal_runs:
+    - results/stage04_kd/distill_mobilenetv2_from_resnet110/t4_a0p7/seed_01/20260505-154115
+    - results/stage08_feature_kd/mobilenetv2_feature_only/late_mse_p128/seed_01
+    - results/stage08_feature_kd/mobilenetv2_logit_plus_feature/t4_late_mse_p128/seed_01
+    - results/stage08_feature_kd/mobilenetv2_logit_plus_rsd/t4_embed_cosine_p128/seed_01

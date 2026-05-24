@@ -1,0 +1,6 @@
+teacher:
+  name: resnet110
+  kind: resnet
+  depth: 110
+  num_classes: 100
+  input_size: 32

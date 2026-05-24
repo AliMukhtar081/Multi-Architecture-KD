@@ -1,0 +1,21 @@
+defaults:
+  - base/runtime
+  - base/logging
+  - data/cifar100_mobilevit
+
+experiment:
+  name: core_cross_architecture
+  stage: stage09_cross_architecture
+  family: cross_architecture_core
+  variant: summary
+  train_mode: stage_summary
+
+analysis:
+  teacher_run: results/stage02_teacher/teacher_resnet110/ce/seed_01/20260505-114206
+  ce_runs:
+    - results/stage03_student_ce/student_mobilevit/ce/seed_01
+  signal_runs:
+    - results/stage04_kd/distill_mobilevit_from_resnet110/t4_a0p7/seed_01
+    - results/stage09_cross_architecture/mobilevit_feature_only/late_mse_p128/seed_01
+    - results/stage09_cross_architecture/mobilevit_logit_plus_feature/t4_late_mse_p128/seed_01
+    - results/stage09_cross_architecture/mobilevit_logit_plus_rsd/t4_embed_cosine_p128/seed_01

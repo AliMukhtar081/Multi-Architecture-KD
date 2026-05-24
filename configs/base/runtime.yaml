@@ -1,0 +1,6 @@
+runtime:
+  seed: 1
+  device: cuda
+  use_amp: false
+  num_workers: 2
+  output_root: results

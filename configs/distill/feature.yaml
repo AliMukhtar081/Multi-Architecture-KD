@@ -1,0 +1,13 @@
+distill:
+  name: feature
+  signal_type: feature_only
+  alpha: 0.7
+  temperature: 4
+  kl_reduction: batchmean
+  teacher_checkpoint: "results/stage02_teacher/teacher_resnet110/ce/seed_01/20260505-114206/checkpoints/best.pt"
+  teacher_layer: late
+  student_layer: late
+  feature_loss_type: mse
+  feature_loss_weight: 1.0
+  projector_dim: 128
+  feature_pool_size: 1

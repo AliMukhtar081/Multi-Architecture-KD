@@ -1,0 +1,28 @@
+defaults:
+  - base/runtime
+  - base/logging
+  - data/cifar100_mobilevit
+
+experiment:
+  name: extended_temperature_mobilevit
+  stage: stage05_temperature
+  family: temperature_mobilevit_extension
+  variant: summary
+  train_mode: stage_summary
+
+analysis:
+  teacher_run: results/stage02_teacher/teacher_resnet110/ce/seed_01/20260505-114206
+  ce_runs:
+    - results/stage03_student_ce/student_resnet20/ce/seed_01/20260505-190606
+    - results/stage03_student_ce/student_mobilenetv2/ce/seed_01/20260505-131400
+    - results/stage03_student_ce/student_mobilevit/ce/seed_01
+  kd_runs:
+    - results/stage05_temperature/temp_resnet20_from_resnet110/t1_a0p7/seed_01
+    - results/stage05_temperature/temp_resnet20_from_resnet110/t4_a0p7/seed_01
+    - results/stage05_temperature/temp_resnet20_from_resnet110/t8_a0p7/seed_01
+    - results/stage05_temperature/temp_mobilenetv2_from_resnet110/t1_a0p7/seed_01
+    - results/stage05_temperature/temp_mobilenetv2_from_resnet110/t4_a0p7/seed_01
+    - results/stage05_temperature/temp_mobilenetv2_from_resnet110/t8_a0p7/seed_01
+    - results/stage05_temperature/temp_mobilevit_from_resnet110/t1_a0p7/seed_01
+    - results/stage05_temperature/temp_mobilevit_from_resnet110/t4_a0p7/seed_01
+    - results/stage05_temperature/temp_mobilevit_from_resnet110/t8_a0p7/seed_01

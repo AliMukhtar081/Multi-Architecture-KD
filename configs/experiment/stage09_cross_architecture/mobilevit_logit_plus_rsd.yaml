@@ -1,0 +1,19 @@
+defaults:
+  - base/runtime
+  - base/trainer
+  - base/optimizer
+  - base/scheduler
+  - base/logging
+  - base/metrics
+  - base/benchmark
+  - data/cifar100_mobilevit
+  - model/teacher/resnet110
+  - model/student/mobilevit
+  - distill/rsd
+
+experiment:
+  name: mobilevit_logit_plus_rsd
+  stage: stage09_cross_architecture
+  family: mobilevit_logit_plus_rsd
+  variant: t4_embed_cosine_p128
+  train_mode: student_rsd_kd

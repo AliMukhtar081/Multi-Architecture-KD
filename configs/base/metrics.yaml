@@ -1,0 +1,4 @@
+metrics:
+  top_k: [1, 5]
+  use_per_class: true
+  use_agreement: true

@@ -1,0 +1,22 @@
+defaults:
+  - base/runtime
+  - base/trainer
+  - base/optimizer
+  - base/scheduler
+  - base/logging
+  - base/metrics
+  - base/benchmark
+  - data/cifar100
+  - model/teacher/resnet110
+  - model/student/mobilenetv2
+  - distill/hinton
+
+experiment:
+  name: mobilenetv2_from_resnet110_t4
+  stage: stage05_temperature
+  family: temp_mobilenetv2_from_resnet110
+  variant: t4_a0p7
+  train_mode: student_kd
+
+distill:
+  temperature: 4

@@ -1,0 +1,22 @@
+defaults:
+  - base/runtime
+  - base/trainer
+  - base/optimizer
+  - base/scheduler
+  - base/logging
+  - base/metrics
+  - base/benchmark
+  - data/cifar100_mobilevit
+  - model/teacher/resnet110
+  - model/student/mobilevit
+  - distill/hinton
+
+experiment:
+  name: mobilevit_from_resnet110_t1
+  stage: stage05_temperature
+  family: temp_mobilevit_from_resnet110
+  variant: t1_a0p7
+  train_mode: student_kd
+
+distill:
+  temperature: 1

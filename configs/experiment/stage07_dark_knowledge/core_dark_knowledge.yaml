@@ -1,0 +1,21 @@
+defaults:
+  - base/runtime
+  - base/logging
+  - data/cifar100
+
+experiment:
+  name: core_dark_knowledge
+  stage: stage07_dark_knowledge
+  family: dark_knowledge_core
+  variant: summary
+  train_mode: stage_summary
+
+analysis:
+  teacher_run: /tmp/dl-project-gpu-check/stage02_teacher/teacher_resnet110/ce/seed_01/20260524-173326
+  ce_runs:
+    - /tmp/dl-project-command-checks/stage03_student_ce/student_resnet20/ce/seed_01/20260524-172033
+    - /tmp/project15_command_checks/stage03_student_ce/student_mobilenetv2/ce/seed_01/20260524-182957
+  kd_runs:
+    - /tmp/project15_command_checks/stage04_kd/distill_resnet20_from_resnet110/t4_a0p7/seed_01/20260524-174032
+    - /tmp/project15_command_checks/stage04_kd/distill_mobilenetv2_from_resnet110/t4_a0p7/seed_01/20260524-174232
+  sample_count: 20

@@ -1,0 +1,19 @@
+defaults:
+  - base/runtime
+  - base/trainer
+  - base/optimizer
+  - base/scheduler
+  - base/logging
+  - base/metrics
+  - base/benchmark
+  - data/cifar100_mobilevit
+  - model/teacher/resnet110
+  - model/student/mobilevit
+  - distill/hinton
+
+experiment:
+  name: mobilevit_logit_kd
+  stage: stage09_cross_architecture
+  family: mobilevit_logit_kd
+  variant: t4_a0p7
+  train_mode: student_kd

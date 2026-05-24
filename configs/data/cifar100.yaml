@@ -1,0 +1,17 @@
+data:
+  name: cifar100
+  root: data
+  download: true
+  num_classes: 100
+  train_size: 50000
+  test_size: 10000
+  train_split: train
+  test_split: test
+  image_size: 32
+  random_crop: 32
+  random_crop_padding: 4
+  horizontal_flip: true
+  normalize_mean: [0.5071, 0.4867, 0.4408]
+  normalize_std: [0.2675, 0.2565, 0.2761]
+  use_mixup: false
+  use_cutmix: false

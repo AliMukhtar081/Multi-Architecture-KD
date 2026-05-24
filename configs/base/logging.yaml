@@ -1,0 +1,4 @@
+logging:
+  log_every: 50
+  save_logits: true
+  save_confusion: true

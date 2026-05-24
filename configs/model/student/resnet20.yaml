@@ -1,0 +1,6 @@
+student:
+  name: resnet20
+  kind: resnet
+  depth: 20
+  num_classes: 100
+  input_size: 32

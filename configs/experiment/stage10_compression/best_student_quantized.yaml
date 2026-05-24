@@ -1,0 +1,17 @@
+defaults:
+  - base/runtime
+  - base/logging
+  - compression/dynamic_int8
+
+experiment:
+  name: best_student_quantized
+  stage: stage10_compression
+  family: mobilevit_ce_dynamic_int8
+  variant: cpu_dynamic_int8
+  train_mode: student_compress
+
+runtime:
+  device: cpu
+
+compression:
+  source_run: results/stage03_student_ce/student_mobilevit/ce/seed_01

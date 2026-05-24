@@ -1,0 +1,22 @@
+defaults:
+  - base/runtime
+  - base/trainer
+  - base/optimizer
+  - base/scheduler
+  - base/logging
+  - base/metrics
+  - base/benchmark
+  - data/cifar100
+  - model/teacher/resnet110
+  - model/student/mobilenetv2
+  - distill/feature
+
+experiment:
+  name: mobilenetv2_feature_only
+  stage: stage08_feature_kd
+  family: mobilenetv2_feature_only
+  variant: late_mse_p128
+  train_mode: student_feature_kd
+
+distill:
+  signal_type: feature_only

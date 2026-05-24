@@ -1,0 +1,19 @@
+defaults:
+  - base/runtime
+  - base/trainer
+  - base/optimizer
+  - base/scheduler
+  - base/logging
+  - base/metrics
+  - base/benchmark
+  - data/cifar100
+  - model/teacher/resnet110
+  - model/student/mobilenetv2
+  - distill/rsd
+
+experiment:
+  name: mobilenetv2_logit_plus_rsd
+  stage: stage08_feature_kd
+  family: mobilenetv2_logit_plus_rsd
+  variant: t4_embed_cosine_p128
+  train_mode: student_rsd_kd

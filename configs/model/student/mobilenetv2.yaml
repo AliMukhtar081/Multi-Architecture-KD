@@ -1,0 +1,6 @@
+student:
+  name: mobilenetv2
+  kind: mobilenetv2
+  width: 1.0
+  num_classes: 100
+  input_size: 32

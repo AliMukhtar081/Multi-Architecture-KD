@@ -1,0 +1,22 @@
+defaults:
+  - base/runtime
+  - base/trainer
+  - base/optimizer
+  - base/scheduler
+  - base/logging
+  - base/metrics
+  - base/benchmark
+  - data/cifar100
+  - model/teacher/resnet110
+  - model/student/mobilenetv2
+  - distill/feature
+
+experiment:
+  name: mobilenetv2_logit_plus_feature
+  stage: stage08_feature_kd
+  family: mobilenetv2_logit_plus_feature
+  variant: t4_late_mse_p128
+  train_mode: student_feature_kd
+
+distill:
+  signal_type: logit_plus_feature

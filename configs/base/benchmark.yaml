@@ -1,0 +1,5 @@
+benchmark:
+  input_size: 32
+  batch_size: 1
+  warmup_steps: 20
+  timed_steps: 100

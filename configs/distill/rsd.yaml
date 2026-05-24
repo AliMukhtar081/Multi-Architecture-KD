@@ -1,0 +1,12 @@
+distill:
+  name: rsd
+  signal_type: logit_plus_rsd
+  alpha: 0.7
+  temperature: 4
+  kl_reduction: batchmean
+  teacher_checkpoint: "results/stage02_teacher/teacher_resnet110/ce/seed_01/20260505-114206/checkpoints/best.pt"
+  teacher_layer: embed
+  student_layer: embed
+  embedding_loss_type: cosine
+  embedding_loss_weight: 0.5
+  projector_dim: 128

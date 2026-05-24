@@ -1,0 +1,18 @@
+defaults:
+  - base/runtime
+  - base/trainer
+  - base/optimizer
+  - base/scheduler
+  - base/logging
+  - base/metrics
+  - base/benchmark
+  - data/cifar100
+  - model/teacher/wrn40x2
+  - distill/none
+
+experiment:
+  name: teacher_wrn40x2
+  stage: stage02_teacher
+  family: teacher_wrn40x2
+  variant: ce
+  train_mode: teacher_ce

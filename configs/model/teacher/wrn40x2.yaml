@@ -1,0 +1,7 @@
+teacher:
+  name: wrn40x2
+  kind: wideresnet
+  depth: 40
+  width: 2
+  num_classes: 100
+  input_size: 32
